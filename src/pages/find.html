@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Cerca nella pagina</title>
+<style>
+  :root { --bg: #ffffff; --ink: #151617; --muted: #5c6064; --soft: #f1f2f3; --line: #dfe1e3; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1d1f; --ink: #f1f2f3; --muted: #a2a7ab; --soft: #2a2d30; --line: #34383b; } }
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  form { display: flex; align-items: center; gap: 4px; margin: 4px; padding: 4px 6px 4px 14px; height: 36px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); font: 14px system-ui, sans-serif; }
+  input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; }
+  output { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  button { width: 28px; height: 28px; border: 0; border-radius: 999px; background: none; color: inherit; cursor: pointer; font: inherit; }
+  button:hover, button:focus-visible { background: var(--soft); }
+  button:active { transform: scale(.95); }
+</style>
+</head>
+<body>
+<form role="search">
+  <input id="q" placeholder="Cerca nella pagina" aria-label="Cerca nella pagina" autocomplete="off" spellcheck="false">
+  <output id="n" aria-live="polite"></output>
+  <button type="button" id="prev" aria-label="Risultato precedente">↑</button>
+  <button type="submit" aria-label="Risultato successivo">↓</button>
+  <button type="button" id="x" aria-label="Chiudi">✕</button>
+</form>
+<script>
+  const q = document.getElementById("q"), n = document.getElementById("n");
+  let last = "";
+  const go = (forward) => { Find.search(q.value, forward, q.value === last); last = q.value; };
+  q.addEventListener("input", () => go(true));
+  document.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); go(true); });
+  document.getElementById("prev").addEventListener("click", () => go(false));
+  document.getElementById("x").addEventListener("click", () => Find.close());
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") Find.close();
+    if (e.key === "Enter" && e.shiftKey) { e.preventDefault(); go(false); }
+  });
+  Find.onCount((at, of) => { n.textContent = q.value ? (of ? at + " di " + of : "Nessuno") : ""; });
+</script>
+</body>
+</html>

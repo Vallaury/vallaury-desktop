@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.9 (2026-12-13)
+
+- The grey menu bar of Windows and Linux is gone; every keyboard shortcut still works.
+- Find in page with Ctrl+F.
+- A link that redirects away from the site now opens in the system browser instead of inside the window.
+- Ctrl+Alt+Shift+N opens a new quick note while the app is running, where the system allows global shortcuts.
+- Less memory in the background: a window hidden for 15 minutes is let go (never on a page where something may be half written) and comes back on the same page. Started with the computer, the app makes no window until asked.
+- Zoom can no longer get stuck: Ctrl with `+`, `=`, `-`, `0`, the number pad and the mouse wheel all work on every keyboard layout, the size stays between 67% and 200%, and a short label shows it with the way back.
+- The app follows the system's light or dark theme (it was forced to light), with no flash of the other colour at start.
+- The window opens within a second even on a slow network.
+- F5 reloads. The offline screen is neutral instead of green.
+- Smaller packages: only the Italian and English language files are shipped.
+
 ## 0.1.8 (2026-11-06)
 
 - Windows without administrator rights: every release now also carries `Vallaury-<version>-win-x64-portable.exe` (one file, no installation) and `Vallaury-<version>-win-x64.zip` (a folder that starts without extracting anything, for computers that block programs run from the temporary folder). Neither updates itself; the app tells the person once per version.

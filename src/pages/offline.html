@@ -6,17 +6,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https:; img-src data:">
 <title>Vallaury</title>
 <style>
-  :root { --bg: #f6fbf7; --ink: #0b2a20; --muted: #4a5f57; --accent: #247a64; --soft: #e2f3e9; --line: #d6e6dc; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0e1a15; --ink: #e8f3ed; --muted: #9db5aa; --soft: #17332a; --line: #25443a; } }
+  :root { --bg: #ffffff; --ink: #151617; --muted: #5c6064; --soft: #f1f2f3; --on-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #101112; --ink: #f1f2f3; --muted: #a2a7ab; --soft: #202224; --on-ink: #101112; } }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body { background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; display: grid; place-items: center; padding: 24px; }
   main { max-width: 26rem; text-align: center; }
   .mark { width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 20px; background: var(--soft); display: grid; place-items: center; }
-  .mark svg { width: 32px; height: 32px; stroke: var(--accent); }
+  .mark svg { width: 32px; height: 32px; stroke: var(--ink); }
   h1 { font-size: 1.35rem; margin: 0 0 8px; }
   p { margin: 0 0 20px; color: var(--muted); }
-  button { font: inherit; font-weight: 600; background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 10px 24px; cursor: pointer; transition: transform .12s; }
+  button { font: inherit; font-weight: 600; background: var(--ink); color: var(--on-ink); border: 0; border-radius: 999px; padding: 10px 24px; cursor: pointer; transition: transform .12s; }
   button:active { transform: scale(.95); }
   button:disabled { opacity: .7; cursor: default; }
   .state { margin-top: 16px; font-size: .875rem; min-height: 1.4em; color: var(--muted); }

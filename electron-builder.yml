@@ -13,6 +13,9 @@ files:
   - package.json
   - "!dist/**/*.test.js"
 
+# Only the languages the app speaks: the other Chromium language files are dead weight.
+electronLanguages: [it, en, en-US]
+
 asar: true
 compression: maximum
 
